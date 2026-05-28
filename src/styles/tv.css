@@ -1,0 +1,249 @@
+/* ============================================================
+   TV Frame & Room Background
+   ============================================================ */
+
+.tv-room {
+  position: fixed;
+  inset: 0;
+  background: url('/tv-bg.jpg') center center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tv-room::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.75) 100%);
+  z-index: 1;
+}
+
+.tv-room-layout {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  width: 100vw;
+  height: 100vh;
+  padding: 10px;
+}
+
+/* ── TV Outer Shell ── */
+.tv-outer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tv-frame {
+  position: relative;
+  background: linear-gradient(145deg, #1a1a2e, #0d0d1a, #1a1a2e);
+  border-radius: 18px;
+  padding: 14px 14px 50px 14px;
+  box-shadow:
+    0 0 0 2px rgba(255,255,255,0.04),
+    0 0 40px rgba(0,0,0,0.9),
+    0 30px 80px rgba(0,0,0,0.8),
+    0 0 80px rgba(0,212,255,0.06),
+    inset 0 1px 0 rgba(255,255,255,0.08),
+    inset 0 -1px 0 rgba(0,0,0,0.5);
+  width: min(900px, calc(100vw - 200px));
+  max-width: 900px;
+  aspect-ratio: 16 / 9;
+}
+
+/* LED Glow behind frame */
+.tv-frame::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 24px;
+  background: radial-gradient(ellipse, rgba(0,212,255,0.15) 0%, transparent 70%);
+  filter: blur(12px);
+  z-index: -1;
+  animation: ledRing 3s ease-in-out infinite;
+}
+
+/* Reflection sheen on TV body */
+.tv-frame::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  height: 40%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, transparent 100%);
+  border-radius: 10px 10px 0 0;
+  pointer-events: none;
+}
+
+.tv-brand-bar {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tv-brand-text {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: rgba(255,255,255,0.25);
+  text-transform: uppercase;
+}
+
+.tv-power-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--neon-blue);
+  box-shadow: 0 0 6px var(--neon-blue);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ── TV Screen ── */
+.tv-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #000;
+  cursor: default;
+}
+
+/* Scanline overlay */
+.tv-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* Corner vignette */
+.tv-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.6) 100%);
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* Screen glass reflection */
+.tv-screen-reflection {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.025) 0%, transparent 50%, rgba(255,255,255,0.01) 100%);
+  pointer-events: none;
+  z-index: 998;
+  animation: tvReflection 6s ease-in-out infinite;
+}
+
+/* ── TV Stand ── */
+.tv-stand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tv-neck {
+  width: 80px;
+  height: 18px;
+  background: linear-gradient(90deg, #1a1a2e, #252540, #1a1a2e);
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.6);
+}
+
+.tv-base {
+  width: 180px;
+  height: 12px;
+  background: linear-gradient(90deg, #111122, #1f1f35, #111122);
+  border-radius: 6px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+/* ── TV ON Animation ── */
+.tv-screen.turning-on {
+  animation: tvTurnOn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.tv-screen.turning-off {
+  animation: tvTurnOff 0.8s ease-in forwards;
+}
+
+/* ── Channel Switch ── */
+.channel-switch {
+  animation: channelSwitch 0.6s ease-in-out forwards;
+}
+
+/* ── Corner LEDs ── */
+.corner-led {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--neon-blue);
+  animation: cornerGlow 2s ease-in-out infinite;
+}
+.corner-led.tl { top: 6px; left: 6px; }
+.corner-led.tr { top: 6px; right: 6px; }
+.corner-led.bl { bottom: 14px; left: 6px; }
+.corner-led.br { bottom: 14px; right: 6px; }
+
+/* ── Powered Off State ── */
+.power-off-overlay {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.power-off-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(0, 212, 255, 0.4);
+  text-align: center;
+  animation: fadeIn 1s ease 0.5s both;
+}
+
+/* ── Static Noise ── */
+.static-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 997;
+  animation: staticNoise 0.08s steps(1) infinite;
+  mix-blend-mode: overlay;
+}
+
+/* Screen content container */
+.screen-content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+}

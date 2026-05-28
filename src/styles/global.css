@@ -1,0 +1,268 @@
+/* ============================================================
+   NN OS v1.0 — Smart TV Portfolio | Global Styles
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --neon-blue: #00d4ff;
+  --neon-blue-dim: #0099cc;
+  --neon-purple: #7b2fff;
+  --neon-cyan: #00ffdd;
+  --neon-pink: #ff2dff;
+  --dark-bg: #050810;
+  --dark-card: rgba(10, 20, 40, 0.85);
+  --glass-bg: rgba(0, 212, 255, 0.05);
+  --glass-border: rgba(0, 212, 255, 0.2);
+  --glass-border-active: rgba(0, 212, 255, 0.8);
+  --text-primary: #e8f4ff;
+  --text-secondary: rgba(232, 244, 255, 0.6);
+  --text-dim: rgba(232, 244, 255, 0.3);
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Exo 2', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  --transition-fast: 0.15s ease;
+  --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-cinematic: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-neon: 0 0 20px rgba(0, 212, 255, 0.4), 0 0 60px rgba(0, 212, 255, 0.15);
+  --shadow-neon-strong: 0 0 30px rgba(0, 212, 255, 0.7), 0 0 80px rgba(0, 212, 255, 0.3), 0 0 120px rgba(0, 212, 255, 0.1);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--neon-blue-dim); border-radius: 4px; }
+
+/* ============================================================
+   KEYFRAME ANIMATIONS
+   ============================================================ */
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  8% { opacity: 0.9; }
+  12% { opacity: 1; }
+  20% { opacity: 0.85; }
+  22% { opacity: 1; }
+  35% { opacity: 0.92; }
+  37% { opacity: 1; }
+  50% { opacity: 0.97; }
+}
+
+@keyframes tvTurnOn {
+  0% { transform: scaleY(0.005) scaleX(1); opacity: 0.8; filter: brightness(3); }
+  20% { transform: scaleY(0.03) scaleX(1); opacity: 1; }
+  40% { transform: scaleY(1) scaleX(1.03); filter: brightness(1.5); }
+  60% { transform: scaleY(1) scaleX(1); filter: brightness(1.2); }
+  80% { filter: brightness(1.05); }
+  100% { transform: scaleY(1) scaleX(1); filter: brightness(1); opacity: 1; }
+}
+
+@keyframes tvTurnOff {
+  0% { transform: scaleY(1) scaleX(1); filter: brightness(1); opacity: 1; }
+  15% { transform: scaleY(1) scaleX(1.02); filter: brightness(2); }
+  40% { transform: scaleY(0.02) scaleX(1); filter: brightness(4); opacity: 1; }
+  60% { transform: scaleY(0.005) scaleX(0.3); filter: brightness(6); opacity: 0.8; }
+  80% { transform: scaleY(0.001) scaleX(0.1); opacity: 0.4; }
+  100% { transform: scaleY(0) scaleX(0); opacity: 0; }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes staticNoise {
+  0%, 100% { background-position: 0% 0%; }
+  10% { background-position: -5% -10%; }
+  20% { background-position: -15% 5%; }
+  30% { background-position: 7% -25%; }
+  40% { background-position: 20% 25%; }
+  50% { background-position: -25% 10%; }
+  60% { background-position: 15% 5%; }
+  70% { background-position: 0% 15%; }
+  80% { background-position: 25% 35%; }
+  90% { background-position: -10% 10%; }
+}
+
+@keyframes loadingBar {
+  0% { width: 0%; }
+  30% { width: 35%; }
+  50% { width: 55%; }
+  70% { width: 72%; }
+  85% { width: 88%; }
+  100% { width: 100%; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: var(--shadow-neon); }
+  50% { box-shadow: var(--shadow-neon-strong); }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes ledRing {
+  0%, 100% { box-shadow: 0 0 15px rgba(0,212,255,0.4), 0 0 30px rgba(0,212,255,0.2); }
+  50% { box-shadow: 0 0 25px rgba(0,212,255,0.7), 0 0 50px rgba(0,212,255,0.4), 0 0 80px rgba(0,212,255,0.2); }
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  0%, 100% { border-color: var(--neon-blue); }
+  50% { border-color: transparent; }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-60px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(60px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideInDown {
+  from { transform: translateY(-40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes rotateGlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes channelSwitch {
+  0%   { opacity: 1; filter: brightness(1) blur(0px); transform: scaleY(1); }
+  10%  { opacity: 1; filter: brightness(2.5) blur(2px); }
+  20%  { opacity: 0.2; filter: brightness(4) blur(6px); transform: scaleY(0.15); }
+  35%  { opacity: 0; filter: brightness(0); transform: scaleY(0.01); }
+  55%  { opacity: 0; filter: brightness(0); transform: scaleY(0.01); }
+  70%  { opacity: 0.3; filter: brightness(3.5) blur(4px); transform: scaleY(0.1); }
+  82%  { opacity: 0.9; filter: brightness(1.6) blur(1px); transform: scaleY(1); }
+  90%  { opacity: 1; filter: brightness(1.15); }
+  100% { opacity: 1; filter: brightness(1) blur(0px); transform: scaleY(1); }
+}
+
+@keyframes orbitRing {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes progressFill {
+  from { width: 0%; }
+  to { width: var(--target-width); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes cardFocus {
+  0%, 100% { box-shadow: 0 0 20px rgba(0,212,255,0.4), inset 0 0 20px rgba(0,212,255,0.05); }
+  50% { box-shadow: 0 0 40px rgba(0,212,255,0.7), 0 0 80px rgba(0,212,255,0.3), inset 0 0 30px rgba(0,212,255,0.1); }
+}
+
+@keyframes bootText {
+  0% { opacity: 0; transform: translateY(5px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes powerButtonPulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(255, 50, 50, 0.5); }
+  50% { box-shadow: 0 0 25px rgba(255, 50, 50, 0.9), 0 0 40px rgba(255, 50, 50, 0.4); }
+}
+
+@keyframes remoteButtonPress {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.88); }
+  100% { transform: scale(1); }
+}
+
+@keyframes statusBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes tvReflection {
+  0%, 100% { opacity: 0.03; }
+  50% { opacity: 0.07; }
+}
+
+@keyframes cornerGlow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes waveform {
+  0%, 100% { height: 4px; }
+  50% { height: 20px; }
+}
+
+@keyframes gridPulse {
+  0%, 100% { opacity: 0.04; }
+  50% { opacity: 0.08; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes numberCount {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}

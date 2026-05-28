@@ -1,0 +1,365 @@
+/* ============================================================
+   Virtual Remote Control
+   ============================================================ */
+
+.remote-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  z-index: 5;
+}
+
+.remote-body {
+  position: relative;
+  width: 130px;
+  background: linear-gradient(170deg, #1a1a2e 0%, #0d0d1a 40%, #12122a 100%);
+  border-radius: 30px 30px 40px 40px;
+  padding: 16px 14px 24px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.06),
+    0 20px 60px rgba(0,0,0,0.8),
+    inset 0 1px 0 rgba(255,255,255,0.07),
+    inset 0 -2px 4px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Glossy top shine */
+.remote-body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 35%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+  border-radius: 30px 30px 0 0;
+  pointer-events: none;
+}
+
+/* Remote top notch / infrared */
+.remote-ir {
+  width: 30px;
+  height: 6px;
+  border-radius: 3px;
+  background: radial-gradient(ellipse, rgba(180,0,255,0.6) 0%, rgba(100,0,200,0.3) 100%);
+  box-shadow: 0 0 8px rgba(180,0,255,0.5);
+  margin-bottom: -6px;
+}
+
+/* Brand label */
+.remote-brand {
+  font-family: var(--font-display);
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.2);
+  text-transform: uppercase;
+}
+
+/* ── Power Button ── */
+.remote-power-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 4px;
+}
+
+.remote-power-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #3a0000, #220000);
+  border: 1px solid rgba(255,50,50,0.3);
+  color: rgba(255, 80, 80, 0.8);
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 12px rgba(255,50,50,0.3), inset 0 1px 0 rgba(255,100,100,0.1);
+  animation: powerButtonPulse 2.5s ease-in-out infinite;
+}
+
+.remote-power-btn:hover {
+  background: linear-gradient(145deg, #5a0000, #330000);
+  color: #ff6464;
+  box-shadow: 0 0 20px rgba(255,50,50,0.6), inset 0 1px 0 rgba(255,100,100,0.2);
+  transform: scale(1.08);
+}
+
+.remote-power-btn:active {
+  transform: scale(0.92);
+}
+
+/* ── D-Pad ── */
+.remote-dpad {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  display: grid;
+  grid-template-areas:
+    ". up ."
+    "left ok right"
+    ". down .";
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  gap: 3px;
+}
+
+.dpad-btn {
+  background: linear-gradient(145deg, #1e1e38, #161628);
+  border: 1px solid rgba(255,255,255,0.07);
+  color: rgba(200, 220, 255, 0.7);
+  font-size: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.dpad-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,212,255,0.1);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.dpad-btn:hover::after { opacity: 1; }
+
+.dpad-btn:active,
+.dpad-btn.pressed {
+  animation: remoteButtonPress 0.2s ease;
+  background: linear-gradient(145deg, #252545, #1a1a35);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.dpad-btn:hover {
+  border-color: rgba(0,212,255,0.3);
+  color: var(--neon-blue);
+  box-shadow: 0 0 8px rgba(0,212,255,0.2);
+}
+
+.dpad-up { grid-area: up; border-radius: 8px 8px 0 0; }
+.dpad-left { grid-area: left; border-radius: 8px 0 0 8px; }
+.dpad-right { grid-area: right; border-radius: 0 8px 8px 0; }
+.dpad-down { grid-area: down; border-radius: 0 0 8px 8px; }
+
+.dpad-ok {
+  grid-area: ok;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #1a2a4a, #101828);
+  border: 1px solid rgba(0,212,255,0.2);
+  color: var(--neon-blue);
+  font-family: var(--font-display);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 0 8px rgba(0,212,255,0.15), inset 0 1px 0 rgba(0,212,255,0.1);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dpad-ok:hover {
+  background: linear-gradient(145deg, #243a5a, #152030);
+  border-color: rgba(0,212,255,0.6);
+  box-shadow: 0 0 16px rgba(0,212,255,0.4), inset 0 1px 0 rgba(0,212,255,0.2);
+  color: #fff;
+}
+
+.dpad-ok:active,
+.dpad-ok.pressed {
+  animation: remoteButtonPress 0.2s ease;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.6), 0 0 10px rgba(0,212,255,0.2);
+}
+
+/* ── Nav Row (Home / Back) ── */
+.remote-nav-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  width: 100%;
+}
+
+.remote-nav-btn {
+  flex: 1;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #1e1e38, #161628);
+  border: 1px solid rgba(255,255,255,0.07);
+  color: rgba(200,220,255,0.6);
+  font-size: 9px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-family: var(--font-mono);
+  letter-spacing: 1px;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.remote-nav-btn:hover {
+  background: linear-gradient(145deg, #252548, #1a1a38);
+  border-color: rgba(0,212,255,0.3);
+  color: var(--neon-blue);
+  box-shadow: 0 0 8px rgba(0,212,255,0.15);
+}
+
+.remote-nav-btn:active,
+.remote-nav-btn.pressed {
+  animation: remoteButtonPress 0.2s ease;
+}
+
+/* ── Color Buttons ── */
+.remote-colors {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+}
+
+.remote-color-btn {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.1);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.remote-color-btn:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 8px currentColor;
+}
+
+.remote-color-btn:active {
+  animation: remoteButtonPress 0.2s ease;
+}
+
+.remote-color-btn.red   { background: #cc2222; box-shadow: 0 0 4px rgba(200,0,0,0.4); }
+.remote-color-btn.green { background: #22aa44; box-shadow: 0 0 4px rgba(0,180,60,0.4); }
+.remote-color-btn.yellow{ background: #aaaa22; box-shadow: 0 0 4px rgba(200,200,0,0.4); }
+.remote-color-btn.blue  { background: #2244aa; box-shadow: 0 0 4px rgba(30,60,200,0.4); }
+
+/* ── Separator ── */
+.remote-sep {
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+}
+
+/* ── Volume / Channel ── */
+.remote-vol-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  justify-content: center;
+}
+
+.remote-vol-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.remote-vol-label {
+  font-family: var(--font-mono);
+  font-size: 6px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
+
+.remote-vol-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.remote-small-btn {
+  width: 36px;
+  height: 18px;
+  border-radius: 4px;
+  background: linear-gradient(145deg, #1e1e38, #161628);
+  border: 1px solid rgba(255,255,255,0.07);
+  color: rgba(200,220,255,0.5);
+  font-size: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.remote-small-btn:hover {
+  border-color: rgba(0,212,255,0.25);
+  color: var(--neon-blue);
+}
+
+.remote-small-btn:active {
+  animation: remoteButtonPress 0.2s ease;
+}
+
+/* ── Scroll wheel ── */
+.remote-scroll {
+  width: 50px;
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, #151530, #1e1e40, #151530);
+  border: 1px solid rgba(255,255,255,0.06);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.remote-scroll::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 2px;
+  background: rgba(0,212,255,0.3);
+  border-radius: 1px;
+  box-shadow: -8px 0 rgba(0,212,255,0.15), 8px 0 rgba(0,212,255,0.15);
+}
+
+/* ── Keyboard hint ── */
+.remote-keyboard-hint {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 7px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ── Ambient Glow under remote ── */
+.remote-container::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 20px;
+  background: radial-gradient(ellipse, rgba(0,212,255,0.15) 0%, transparent 70%);
+  filter: blur(8px);
+  pointer-events: none;
+}

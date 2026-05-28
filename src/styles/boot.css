@@ -1,0 +1,150 @@
+/* ============================================================
+   Boot Screen Styles
+   ============================================================ */
+
+.boot-screen {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  z-index: 500;
+}
+
+.boot-logo-ring {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boot-logo-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  border-top-color: var(--neon-blue);
+  border-right-color: var(--neon-blue);
+  border-radius: 50%;
+  animation: rotateGlow 1.2s linear infinite;
+  box-shadow: 0 0 12px var(--neon-blue);
+}
+
+.boot-logo-ring::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(0,212,255,0.3);
+  border-bottom-color: var(--neon-cyan);
+  border-radius: 50%;
+  animation: rotateGlow 2s linear infinite reverse;
+}
+
+.boot-logo-inner {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--neon-blue);
+  text-shadow: 0 0 12px var(--neon-blue);
+  z-index: 1;
+}
+
+.boot-title {
+  font-family: var(--font-display);
+  font-size: clamp(14px, 2vw, 22px);
+  font-weight: 700;
+  color: var(--neon-blue);
+  text-shadow: var(--shadow-neon);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  animation: bootText 0.5s ease forwards;
+}
+
+.boot-subtitle {
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 1.2vw, 13px);
+  color: var(--text-secondary);
+  letter-spacing: 2px;
+  text-align: center;
+  animation: bootText 0.5s ease 0.2s both;
+}
+
+.boot-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 60px;
+  align-items: flex-start;
+}
+
+.boot-msg {
+  font-family: var(--font-mono);
+  font-size: clamp(7px, 1vw, 10px);
+  color: rgba(0, 212, 255, 0.5);
+  letter-spacing: 1px;
+  animation: slideInLeft 0.3s ease forwards;
+}
+
+.boot-msg.ok {
+  color: rgba(0, 255, 180, 0.7);
+}
+
+.boot-msg.ok::before { content: '[  OK  ] '; color: #00ffb4; }
+.boot-msg.info::before { content: '[ INFO ] '; color: rgba(0,212,255,0.5); }
+
+.boot-progress-container {
+  width: min(200px, 50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.boot-progress-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(0,212,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1px solid rgba(0,212,255,0.15);
+}
+
+.boot-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-blue-dim), var(--neon-blue), var(--neon-cyan));
+  border-radius: 2px;
+  box-shadow: 0 0 8px var(--neon-blue);
+  animation: loadingBar 3.5s ease-in-out forwards;
+}
+
+.boot-progress-pct {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--neon-blue);
+  text-align: right;
+  letter-spacing: 1px;
+}
+
+.boot-version {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
+
+.boot-copyright {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
